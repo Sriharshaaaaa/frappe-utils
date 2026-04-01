@@ -1,0 +1,83 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "creation": "2023-10-18 14:30:52.990505",
+  "default_view": "List",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "user",
+    "column_break_l9w9a",
+    "for_doctype",
+    "section_break_uj4gp",
+    "permission_rules",
+    "links"
+  ],
+  "fields": [
+    {
+      "fieldname": "user",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "User",
+      "options": "User",
+      "reqd": 1,
+      "set_only_once": 1
+    },
+    {
+      "fieldname": "column_break_l9w9a",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "for_doctype",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "For DocType",
+      "options": "DocType",
+      "reqd": 1,
+      "set_only_once": 1
+    },
+    {
+      "fieldname": "section_break_uj4gp",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "permission_rules",
+      "fieldtype": "Table",
+      "label": "Permission Rules",
+      "options": "User Permission Rule Link",
+      "reqd": 1
+    },
+    {
+      "fieldname": "links",
+      "fieldtype": "Table",
+      "label": "Links",
+      "options": "Dynamic Link",
+      "read_only": 1
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "links": [],
+  "modified": "2023-11-06 19:32:49.176139",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "User Permission Rule",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}

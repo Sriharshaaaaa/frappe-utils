@@ -1,0 +1,33 @@
+{
+  "actions": [],
+  "autoname": "hash",
+  "creation": "2024-05-09 11:13:09.823719",
+  "default_view": "List",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": ["role"],
+  "fields": [
+    {
+      "fieldname": "role",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Role",
+      "oldfieldname": "role",
+      "oldfieldtype": "Link",
+      "options": "Role"
+    }
+  ],
+  "istable": 1,
+  "links": [],
+  "modified": "2024-05-09 11:13:09.823719",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "User Access Control Role",
+  "naming_rule": "Random",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}

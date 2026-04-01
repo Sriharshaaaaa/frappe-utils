@@ -1,0 +1,204 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "field:user_access_control_name",
+  "creation": "2024-05-08 20:25:00.466911",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "details_tab",
+    "user_access_control_name",
+    "role_type",
+    "role_description",
+    "role_long_text",
+    "for_doctype",
+    "enable_user_permission",
+    "column_break_mukx",
+    "unified_application_name",
+    "module",
+    "roles_tab",
+    "roles_html",
+    "roles",
+    "permission_rules_tab",
+    "has_permission_rule",
+    "user_permission_tab",
+    "user_permission",
+    "amended_from"
+  ],
+  "fields": [
+    {
+      "fieldname": "user_access_control_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Name",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "depends_on": "eval: doc.enable_user_permission",
+      "fieldname": "for_doctype",
+      "fieldtype": "Link",
+      "label": "For DocType",
+      "mandatory_depends_on": "eval: doc.enable_user_permission",
+      "options": "DocType"
+    },
+    {
+      "fetch_from": "for_doctype.module",
+      "fetch_if_empty": 1,
+      "fieldname": "module",
+      "fieldtype": "Link",
+      "label": "Module",
+      "options": "Module Def",
+      "read_only_depends_on": "eval:doc.for_doctype ? 1 : 0"
+    },
+    {
+      "fieldname": "roles",
+      "fieldtype": "Table",
+      "hidden": 1,
+      "label": "Role",
+      "options": "User Access Control Role"
+    },
+    {
+      "fieldname": "has_permission_rule",
+      "fieldtype": "Table",
+      "label": "Has Permission Rule",
+      "options": "Access Control Permission Rule"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "Access Control",
+      "print_hide": 1,
+      "read_only": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "roles_html",
+      "fieldtype": "HTML",
+      "label": "Role HTML",
+      "read_only": 1
+    },
+    {
+      "fieldname": "details_tab",
+      "fieldtype": "Tab Break",
+      "label": "Details"
+    },
+    {
+      "fieldname": "column_break_mukx",
+      "fieldtype": "Column Break"
+    },
+    {
+      "depends_on": "eval:doc.role_type == 'Common' || doc.role_type == 'Both'",
+      "fieldname": "roles_tab",
+      "fieldtype": "Tab Break",
+      "label": "Roles"
+    },
+    {
+      "depends_on": "eval:doc.role_type == 'Variable' || doc.enable_user_permission == 1",
+      "fieldname": "permission_rules_tab",
+      "fieldtype": "Tab Break",
+      "label": "Permission Rules"
+    },
+    {
+      "depends_on": "eval:doc.role_type == 'Variable' || doc.enable_user_permission == 1",
+      "fieldname": "user_permission_tab",
+      "fieldtype": "Tab Break",
+      "label": "User Permission"
+    },
+    {
+      "default": "1",
+      "fieldname": "enable_user_permission",
+      "fieldtype": "Check",
+      "label": "Enable User Permission",
+      "mandatory_depends_on": "eval:doc.role_type == 'Variable'"
+    },
+    {
+      "fieldname": "unified_application_name",
+      "fieldtype": "Link",
+      "label": "Unified Application Name",
+      "options": "Unified Application Access"
+    },
+    {
+      "fieldname": "user_permission",
+      "fieldtype": "Table",
+      "label": "User Permission",
+      "options": "Access Control User Permission"
+    },
+    {
+      "fieldname": "role_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Role Type",
+      "length": 20,
+      "options": "\nCommon\nVariable\nBoth",
+      "reqd": 1
+    },
+    {
+      "description": "Provide meaningful Role Description",
+      "fieldname": "role_description",
+      "fieldtype": "Data",
+      "label": "Role Description",
+      "length": 80,
+      "reqd": 1
+    },
+    {
+      "description": "Detailed meaningful description of Access Control Role name",
+      "fieldname": "role_long_text",
+      "fieldtype": "Small Text",
+      "label": "Role Long Text",
+      "reqd": 1
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "links": [],
+  "modified": "2025-02-11 18:35:50.088461",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "Access Control",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "export": 1,
+      "if_owner": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Access Control User",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "Access Control Manager",
+      "select": 1,
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}

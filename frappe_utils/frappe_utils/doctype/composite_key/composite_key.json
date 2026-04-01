@@ -1,0 +1,91 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "field:for_doctype",
+  "creation": "2023-09-25 21:18:46.122696",
+  "default_view": "List",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "for_doctype",
+    "type",
+    "key_separator",
+    "column_break_pks8w",
+    "section_break_glbrf",
+    "composite_key_field",
+    "composite_fields"
+  ],
+  "fields": [
+    {
+      "fieldname": "for_doctype",
+      "fieldtype": "Link",
+      "label": "For Doctype",
+      "options": "DocType",
+      "unique": 1
+    },
+    {
+      "fieldname": "column_break_pks8w",
+      "fieldtype": "Column Break"
+    },
+    {
+      "depends_on": "eval: doc.type != \"In Memory\" && doc.type != \"In Primary ID\";",
+      "fieldname": "composite_key_field",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Composite Key Field"
+    },
+    {
+      "default": ".",
+      "depends_on": "eval: doc.type != \"In Memory\"",
+      "description": "Default to .",
+      "fieldname": "key_separator",
+      "fieldtype": "Data",
+      "label": "Key Separator"
+    },
+    {
+      "fieldname": "section_break_glbrf",
+      "fieldtype": "Section Break"
+    },
+    {
+      "depends_on": "eval: doc.for_doctype",
+      "fieldname": "composite_fields",
+      "fieldtype": "Table",
+      "label": "Composite Fields",
+      "options": "Composite Key Field"
+    },
+    {
+      "fieldname": "type",
+      "fieldtype": "Select",
+      "label": "Type",
+      "options": "In Doctype Field\nIn Memory\nIn Primary ID",
+      "reqd": 1,
+      "set_only_once": 1
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "links": [],
+  "modified": "2024-01-31 20:42:01.980931",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "Composite Key",
+  "naming_rule": "Expression (old style)",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}

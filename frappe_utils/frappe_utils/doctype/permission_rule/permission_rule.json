@@ -1,0 +1,155 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "field:permission_rule_name",
+  "creation": "2023-10-17 20:20:19.897432",
+  "default_view": "List",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "for_doctype",
+    "column_break_zw7u4",
+    "permission_rule_name",
+    "section_break_zjbeu",
+    "permission_rule_links",
+    "section_break_s1cdf",
+    "granular_permission_check",
+    "section_break_lryda",
+    "granular_permission_select",
+    "granular_permission_read",
+    "granular_permission_write",
+    "granular_permission_create",
+    "granular_permission_delete",
+    "column_break_klwlk",
+    "granular_permission_submit",
+    "granular_permission_cancel",
+    "granular_permission_amend"
+  ],
+  "fields": [
+    {
+      "fieldname": "for_doctype",
+      "fieldtype": "Link",
+      "label": "For Doctype",
+      "options": "DocType",
+      "set_only_once": 1
+    },
+    {
+      "fieldname": "section_break_s1cdf",
+      "fieldtype": "Section Break"
+    },
+    {
+      "default": "0",
+      "fieldname": "granular_permission_check",
+      "fieldtype": "Check",
+      "label": "Granular Permission"
+    },
+    {
+      "depends_on": "eval: doc.granular_permission_check",
+      "fieldname": "section_break_lryda",
+      "fieldtype": "Section Break"
+    },
+    {
+      "default": "0",
+      "fieldname": "granular_permission_select",
+      "fieldtype": "Check",
+      "label": "Select",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "granular_permission_read",
+      "fieldtype": "Check",
+      "label": "Read",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "granular_permission_write",
+      "fieldtype": "Check",
+      "label": "Write"
+    },
+    {
+      "default": "0",
+      "fieldname": "granular_permission_create",
+      "fieldtype": "Check",
+      "label": "Create"
+    },
+    {
+      "default": "0",
+      "fieldname": "granular_permission_delete",
+      "fieldtype": "Check",
+      "label": "Delete"
+    },
+    {
+      "fieldname": "column_break_klwlk",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "0",
+      "fieldname": "granular_permission_submit",
+      "fieldtype": "Check",
+      "label": "Submit"
+    },
+    {
+      "default": "0",
+      "fieldname": "granular_permission_cancel",
+      "fieldtype": "Check",
+      "label": "Cancel"
+    },
+    {
+      "default": "0",
+      "fieldname": "granular_permission_amend",
+      "fieldtype": "Check",
+      "label": "Amend"
+    },
+    {
+      "fieldname": "permission_rule_links",
+      "fieldtype": "Table",
+      "label": "Permission Rule Links",
+      "options": "Permission Rule Link",
+      "set_only_once": 1
+    },
+    {
+      "fieldname": "permission_rule_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Name",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "column_break_zw7u4",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "section_break_zjbeu",
+      "fieldtype": "Section Break"
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "links": [],
+  "modified": "2023-10-31 23:23:28.907836",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "Permission Rule",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}

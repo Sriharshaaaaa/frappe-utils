@@ -1,0 +1,145 @@
+{
+  "charts": [],
+  "content": "[{\"id\":\"lt9V4ICu4n\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Frappe Utils</span>\",\"col\":12}},{\"id\":\"O_H70kX2cj\",\"type\":\"card\",\"data\":{\"card_name\":\"Doctype\",\"col\":4}},{\"id\":\"C9vj4NEa2F\",\"type\":\"card\",\"data\":{\"card_name\":\"Granular Permission\",\"col\":4}},{\"id\":\"i4IVNBFRXP\",\"type\":\"card\",\"data\":{\"card_name\":\"S3 Integration\",\"col\":4}}]",
+  "creation": "2023-11-16 19:24:30.829246",
+  "custom_blocks": [],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "dashboard-list",
+  "idx": 0,
+  "is_hidden": 0,
+  "label": "Frappe Utils",
+  "links": [
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "S3 Integration",
+      "link_count": 2,
+      "onboard": 0,
+      "type": "Card Break"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "S3 File Attachments",
+      "link_count": 0,
+      "link_to": "S3 File Attachment",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "S3 Backup Settings",
+      "link_count": 0,
+      "link_to": "S3 Backup Settings",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Granular Permission",
+      "link_count": 2,
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Card Break"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Permission Rule",
+      "link_count": 0,
+      "link_to": "Permission Rule",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "User Permission Rule",
+      "link_count": 0,
+      "link_to": "User Permission Rule",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Doctype",
+      "link_count": 5,
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Card Break"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Access Control",
+      "link_count": 0,
+      "link_to": "Access Control",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Custom Provider",
+      "link_count": 0,
+      "link_to": "Custom Provider",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Composite Key",
+      "link_count": 0,
+      "link_to": "Composite Key",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Settings",
+      "link_count": 0,
+      "link_to": "Frappe Util Settings",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Frappe Util Settings",
+      "link_count": 0,
+      "link_to": "Frappe Util Settings",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    }
+  ],
+  "modified": "2024-06-26 12:28:20.219889",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "Frappe Utils",
+  "number_cards": [],
+  "owner": "Administrator",
+  "parent_page": "",
+  "public": 1,
+  "quick_lists": [],
+  "roles": [],
+  "sequence_id": 23.0,
+  "shortcuts": [],
+  "title": "Frappe Utils"
+}

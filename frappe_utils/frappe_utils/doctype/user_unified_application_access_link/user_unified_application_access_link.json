@@ -1,0 +1,64 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "creation": "2024-05-23 12:26:09.785300",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "unified_application_access",
+    "description",
+    "column_break_skzk",
+    "url",
+    "icon"
+  ],
+  "fields": [
+    {
+      "fieldname": "unified_application_access",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Unified Application Access",
+      "options": "Unified Application Access"
+    },
+    {
+      "fieldname": "column_break_skzk",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fetch_from": "unified_application_access.url",
+      "fieldname": "url",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "URL",
+      "read_only": 1
+    },
+    {
+      "fetch_from": "unified_application_access.icon",
+      "fieldname": "icon",
+      "fieldtype": "Icon",
+      "in_list_view": 1,
+      "label": "Icon",
+      "read_only": 1
+    },
+    {
+      "fetch_from": "unified_application_access.description",
+      "fieldname": "description",
+      "fieldtype": "Small Text",
+      "in_list_view": 1,
+      "label": "Description",
+      "read_only": 1
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "istable": 1,
+  "links": [],
+  "modified": "2024-05-23 13:10:38.126416",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "User Unified Application Access Link",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}

@@ -1,0 +1,265 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "field:provider_name",
+  "creation": "2023-09-15 19:48:39.569949",
+  "default_view": "List",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "provider_name",
+    "column_break_yfygf",
+    "enable",
+    "section_break_pz6zg",
+    "method",
+    "header",
+    "email_map",
+    "referer",
+    "column_break_fmha5",
+    "url",
+    "value",
+    "oauth_client",
+    "bypass_tls_validate",
+    "create_session",
+    "section_break_9iqri",
+    "non_email_user_flag",
+    "section_break_8cxer",
+    "prefix",
+    "domain",
+    "column_break_7cz7u",
+    "separator",
+    "column_break_uw14i",
+    "suffix",
+    "section_break_qpimm",
+    "create_user_flag",
+    "name_map",
+    "section_break_zxwrr",
+    "roles",
+    "html_permissionrule_condition_examples",
+    "permission_rules",
+    "html_umapping_condition_examples",
+    "user_mapping",
+    "redirect_url"
+  ],
+  "fields": [
+    {
+      "fieldname": "provider_name",
+      "fieldtype": "Data",
+      "label": "Name",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "method",
+      "fieldtype": "Select",
+      "label": "Method",
+      "options": "GET\nPOST\nPUT",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_fmha5",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "url",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Endpoint",
+      "reqd": 1
+    },
+    {
+      "fieldname": "header",
+      "fieldtype": "Select",
+      "label": "Header Token Type",
+      "options": "Token\nCookie\nCustom",
+      "reqd": 1
+    },
+    {
+      "fieldname": "value",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Header Token Key",
+      "read_only_depends_on": "eval: doc.header == \"Custom\"",
+      "reqd": 1
+    },
+    {
+      "fieldname": "email_map",
+      "fieldtype": "Data",
+      "label": "Response Email Map",
+      "reqd": 1
+    },
+    {
+      "fieldname": "oauth_client",
+      "fieldtype": "Link",
+      "label": "OAuth Client",
+      "options": "OAuth Client",
+      "reqd": 1
+    },
+    {
+      "depends_on": "eval: doc.create_user_flag==1;",
+      "fieldname": "roles",
+      "fieldtype": "Table",
+      "label": "New User Roles",
+      "options": "Has Role"
+    },
+    {
+      "fieldname": "section_break_9iqri",
+      "fieldtype": "Section Break"
+    },
+    {
+      "default": "0",
+      "fieldname": "create_user_flag",
+      "fieldtype": "Check",
+      "label": "Create New User"
+    },
+    {
+      "default": "1",
+      "fieldname": "enable",
+      "fieldtype": "Check",
+      "label": "Enable"
+    },
+    {
+      "fieldname": "section_break_pz6zg",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "column_break_yfygf",
+      "fieldtype": "Column Break"
+    },
+    {
+      "depends_on": "eval: doc.create_user_flag==1;",
+      "fieldname": "name_map",
+      "fieldtype": "Data",
+      "label": "New User Name Map"
+    },
+    {
+      "fieldname": "section_break_zxwrr",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "referer",
+      "fieldtype": "Data",
+      "label": "Referer",
+      "reqd": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "bypass_tls_validate",
+      "fieldtype": "Check",
+      "label": "Bypass TLS Validate"
+    },
+    {
+      "default": "0",
+      "fieldname": "non_email_user_flag",
+      "fieldtype": "Check",
+      "label": "Enable Non Email User"
+    },
+    {
+      "depends_on": "eval: doc.non_email_user_flag==1;",
+      "description": "eg. data.emp_id",
+      "fieldname": "prefix",
+      "fieldtype": "Data",
+      "label": "Prefix"
+    },
+    {
+      "depends_on": "eval: doc.non_email_user_flag==1;",
+      "fieldname": "domain",
+      "fieldtype": "Link",
+      "label": "Domain",
+      "options": "Domain"
+    },
+    {
+      "fieldname": "column_break_7cz7u",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "column_break_uw14i",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "section_break_8cxer",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "section_break_qpimm",
+      "fieldtype": "Section Break"
+    },
+    {
+      "default": "_",
+      "depends_on": "eval: doc.non_email_user_flag==1;",
+      "fieldname": "separator",
+      "fieldtype": "Data",
+      "label": "Separator"
+    },
+    {
+      "depends_on": "eval: doc.non_email_user_flag==1;",
+      "description": "eg. data.company ",
+      "fieldname": "suffix",
+      "fieldtype": "Data",
+      "label": "Suffix"
+    },
+    {
+      "depends_on": "eval: doc.create_user_flag==1;",
+      "fieldname": "permission_rules",
+      "fieldtype": "Table",
+      "label": "Permission Rules",
+      "options": "User Permission Rule Link"
+    },
+    {
+      "depends_on": "eval: doc.create_user_flag==1;",
+      "fieldname": "user_mapping",
+      "fieldtype": "Table",
+      "label": "User Mapping",
+      "options": "User Field"
+    },
+    {
+      "depends_on": "eval: doc.create_user_flag==1;",
+      "fieldname": "html_permissionrule_condition_examples",
+      "fieldtype": "HTML",
+      "options": "<p><strong>Field Value field Examples:</strong>(In Permission Rule Table)</p>\n<p>Note: Consider the variable 'payload' to access the API response data wherever required.</p>\n<pre>Example 1: payload['data']['emailId']==\"abc@yz.com\"<br>Example 2: payload['data']['fullName']==\"John Doe\"<br>\n</pre>\n\n"
+    },
+    {
+      "depends_on": "eval: doc.create_user_flag==1;",
+      "fieldname": "html_umapping_condition_examples",
+      "fieldtype": "HTML",
+      "options": "<p><strong>Field Value field Examples:</strong>(In User Mapping Table)</p>\n<pre>Example 1 : \"a\" if \"a\" in payload['data']['details']['nick'] else payload['data']['details']['nick'][0]<br>Example 2 : payload['data']['host']<br>Example 3 : payload['data']['details']['name'].split()[1]<br><br>Note: Consider the variable '<b>payload</b>' to access the API response data wherever required.<br></pre>"
+    },
+    {
+      "fieldname": "redirect_url",
+      "fieldtype": "Data",
+      "label": "Redirect URL"
+    },
+    {
+      "default": "0",
+      "fieldname": "create_session",
+      "fieldtype": "Check",
+      "label": "Create Session"
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "links": [],
+  "modified": "2024-09-23 20:14:54.866015",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "Custom Provider",
+  "naming_rule": "Expression (old style)",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}

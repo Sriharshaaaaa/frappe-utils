@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include frappe_utils *.css
+recursive-include frappe_utils *.csv
+recursive-include frappe_utils *.html
+recursive-include frappe_utils *.ico
+recursive-include frappe_utils *.js
+recursive-include frappe_utils *.json
+recursive-include frappe_utils *.md
+recursive-include frappe_utils *.png
+recursive-include frappe_utils *.py
+recursive-include frappe_utils *.svg
+recursive-include frappe_utils *.txt
+recursive-exclude frappe_utils *.pyc

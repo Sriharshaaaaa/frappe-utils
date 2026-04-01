@@ -1,0 +1,55 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "creation": "2024-01-16 18:38:07.652860",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "meta_doctype",
+    "version",
+    "last_modified",
+    "force_sync_master"
+  ],
+  "fields": [
+    {
+      "fieldname": "version",
+      "fieldtype": "Int",
+      "in_list_view": 1,
+      "label": "Version",
+      "read_only": 1
+    },
+    {
+      "fieldname": "last_modified",
+      "fieldtype": "Datetime",
+      "in_list_view": 1,
+      "label": "Last Modified",
+      "read_only": 1
+    },
+    {
+      "fieldname": "meta_doctype",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Doctype Name",
+      "read_only": 1
+    },
+    {
+      "depends_on": "eval: frappe.session.user===\"Administrator\"",
+      "fieldname": "force_sync_master",
+      "fieldtype": "Button",
+      "label": "Force Sync Master"
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "istable": 1,
+  "links": [],
+  "modified": "2024-05-28 13:40:00.316868",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "Master Meta Field",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}

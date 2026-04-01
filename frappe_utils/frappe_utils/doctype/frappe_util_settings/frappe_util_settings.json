@@ -1,0 +1,65 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "creation": "2023-11-20 12:35:22.071888",
+  "default_view": "List",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "is_active",
+    "master_meta_table",
+    "oauth_bearer_token_expiration",
+    "disable_granular_permission"
+  ],
+  "fields": [
+    {
+      "default": "0",
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "hidden": 1,
+      "label": "Is Active"
+    },
+    {
+      "fieldname": "master_meta_table",
+      "fieldtype": "Table",
+      "label": "Master Meta Table",
+      "options": "Master Meta Field"
+    },
+    {
+      "fieldname": "oauth_bearer_token_expiration",
+      "fieldtype": "Select",
+      "label": "OAuth Bearer Token Stale Expiration",
+      "options": "\n1 day\n1 week\n2 week\n1 month"
+    },
+    {
+      "default": "0",
+      "fieldname": "disable_granular_permission",
+      "fieldtype": "Check",
+      "label": "Disable Granular Permission"
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "issingle": 1,
+  "links": [],
+  "modified": "2024-09-12 16:51:29.600514",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "Frappe Util Settings",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}

@@ -1,0 +1,30 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "creation": "2024-05-13 09:59:44.674605",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": ["permission_rule"],
+  "fields": [
+    {
+      "fieldname": "permission_rule",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Permission Rule",
+      "options": "Permission Rule"
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "istable": 1,
+  "links": [],
+  "modified": "2024-05-13 10:02:26.908186",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "Access Control Permission Rule",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}

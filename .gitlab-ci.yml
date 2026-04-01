@@ -1,0 +1,133 @@
+image: docker:20.10.16
+
+variables:
+  MARIADB_CHARACTER_SET: utf8mb4
+  MARIADB_COLLATE: utf8mb4_unicode_ci
+  MARIADB_ROOT_PASSWORD: '123'
+  MARIADB_EXTRA_FLAGS: --skip-character-set-client-handshake --skip-innodb-read-only-compressed
+
+stages:
+  - test
+
+services:
+  - name: docker:20.10.16-dind
+    alias: docker
+  - name: redis:7.0.0-alpine
+    alias: redis-cache
+  - name: redis:7.0.0-alpine
+    alias: redis-queue
+  - name: redis:7.0.0-alpine
+    alias: redis-socketio
+  - name: bitnami/mariadb:10.6
+    alias: mariadb
+
+test_quality:
+  image: python:3-alpine
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  before_script:
+    # Install os dependencies
+    - apk add -U git nodejs npm gcc musl-dev linux-headers python3-dev bash
+    - npm install eslint
+
+    # Setup python environment
+    - |
+      python3 -m venv env
+      . ./env/bin/activate
+      pip install -e .[ci]
+  script:
+    # Test code format and lint
+    - ./env/bin/pre-commit run --color=always --all-files
+  tags:
+    - castlecraft
+
+test_e2e:
+  image: frappe/bench:latest
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - frappe_utils/**/*
+        - tests/**/*
+        - .gitlab/**/*
+        - .gitlab-ci.yml
+        - MANIFEST.in
+        - .pre-commit-config.yaml
+        - requirements*.txt
+        - setup.py
+  before_script:
+    # Setup jq and wait-for-it
+    - sudo apt-get update && sudo apt-get install -y jq wait-for-it
+
+    # Setup dependencies for Cypress
+    # - sudo apt-get update && sudo apt-get install -y libgtk2.0-0 libgtk-3-0 libgbm-dev libnotify-dev libgconf-2-4 libnss3 libxss1 libasound2 libxtst6 xauth xvfb
+    # - |
+    #   curl -sSLO https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+    #   sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
+    #   rm -fr google-chrome-stable_current_amd64.deb
+
+    # For frappe-bench
+    - sudo mkdir -p /workspace
+    - sudo chown -R frappe:frappe /workspace
+
+    # Initialize bench with frappe.
+    # Setting up dev dependencies mainly `faker` for integration test
+    - |
+      if [ "$CI_MERGE_REQUEST_TARGET_CI_COMMIT_REF_NAME" == "version-14" ]; then
+          TARGET_VERSION="version-14"
+      else
+          TARGET_VERSION="version-15"
+      fi
+      echo "Installing frappe $TARGET_VERSION"
+      bench init --skip-redis-config-generation --frappe-branch $TARGET_VERSION /workspace/frappe-bench
+      cd /workspace/frappe-bench
+      bench set-config -g db_host mariadb
+      bench set-config -g redis_cache redis://redis-cache:6379
+      bench set-config -g redis_queue redis://redis-queue:6379
+      bench set-config -g redis_socketio redis://redis-socketio:6379
+      bench setup requirements --python --dev
+
+    # Installing Frappe Utils
+    - |
+      echo "Installing Frappe Utils app"
+      git config --global --add safe.directory '*'
+      bench get-app file:///$CI_PROJECT_DIR
+
+    # Installing Dev Utils
+    - |
+      echo "Installing Dev Utils app"
+      bench get-app https://gitlab.com/castlecraft/dev_utils
+
+    # Add Custom app
+    # NOTE: integration_test is a generic app for appending any test utilities.
+    #       Please refer Repository documentation
+    - |
+      bench get-app https://gitlab.com/castlecraft/integration_test.git
+
+    # Setting up site
+    - |
+      echo "Setting up site"
+      bench new-site localhost --mariadb-root-password 123 --admin-password admin --no-mariadb-socket
+      bench --site localhost install-app frappe_utils dev_utils integration_test
+      bench set-config -g developer_mode 1
+      bench --site localhost set-config allow_tests true
+
+    # Test migrate-app
+    - |
+      echo "Migrate apps"
+      bench --site localhost migrate-app --force frappe_utils
+
+    # Start Mock API server to test Custom Provider
+    - |
+      echo -e "\ncustom_api: python apps/frappe_utils/frappe_utils/test/example_api.py" >> Procfile
+
+  script:
+    # Start bench
+    - |
+      bench start &
+      wait-for-it -t 60 localhost:8000
+      wait-for-it -t 60 localhost:8080
+      bench --site localhost run-tests --app frappe_utils
+      bench --site localhost run-tests --app dev_utils
+      kill %1

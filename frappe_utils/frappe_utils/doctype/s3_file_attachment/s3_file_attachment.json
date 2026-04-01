@@ -1,0 +1,140 @@
+{
+  "actions": [],
+  "creation": "2018-01-23 20:37:41.850676",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "sb_general_configuration",
+    "delete_file_from_cloud",
+    "exclude_public_files",
+    "column_break_fgaa",
+    "enabled",
+    "sb_aws_credentials",
+    "endpoint_url",
+    "bucket_name",
+    "aws_key",
+    "aws_secret",
+    "cb_aws_credentials",
+    "region_name",
+    "folder_name",
+    "signed_url_expiry_time",
+    "sb_process_files",
+    "migrate_existing_files"
+  ],
+  "fields": [
+    {
+      "default": "0",
+      "fieldname": "delete_file_from_cloud",
+      "fieldtype": "Check",
+      "label": "Delete file from cloud "
+    },
+    {
+      "depends_on": "eval: doc.enabled==1;",
+      "fieldname": "bucket_name",
+      "fieldtype": "Data",
+      "label": "Bucket Name"
+    },
+    {
+      "depends_on": "eval: doc.enabled==1;",
+      "fieldname": "aws_key",
+      "fieldtype": "Data",
+      "label": "AWS Key"
+    },
+    {
+      "depends_on": "eval: doc.enabled==1;",
+      "fieldname": "aws_secret",
+      "fieldtype": "Data",
+      "label": "AWS Secret"
+    },
+    {
+      "depends_on": "eval: doc.enabled==1;",
+      "fieldname": "region_name",
+      "fieldtype": "Data",
+      "label": "S3 Bucket Region Name"
+    },
+    {
+      "depends_on": "eval: doc.enabled==1;",
+      "fieldname": "folder_name",
+      "fieldtype": "Data",
+      "label": "Folder Name"
+    },
+    {
+      "default": "300",
+      "depends_on": "eval: doc.enabled==1;",
+      "description": "time should be in seconds",
+      "fieldname": "signed_url_expiry_time",
+      "fieldtype": "Int",
+      "label": "Signed URL expiry time"
+    },
+    {
+      "fieldname": "migrate_existing_files",
+      "fieldtype": "Button",
+      "label": "Migrate Existing Files"
+    },
+    {
+      "depends_on": "eval: doc.enabled==1;",
+      "fieldname": "endpoint_url",
+      "fieldtype": "Data",
+      "label": "Endpoint URL"
+    },
+    {
+      "fieldname": "sb_general_configuration",
+      "fieldtype": "Section Break",
+      "label": "General Configuration"
+    },
+    {
+      "fieldname": "sb_aws_credentials",
+      "fieldtype": "Section Break",
+      "label": "AWS credentials"
+    },
+    {
+      "fieldname": "cb_aws_credentials",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "sb_process_files",
+      "fieldtype": "Section Break"
+    },
+    {
+      "default": "0",
+      "fieldname": "enabled",
+      "fieldtype": "Check",
+      "label": "Enabled"
+    },
+    {
+      "fieldname": "column_break_fgaa",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "0",
+      "fieldname": "exclude_public_files",
+      "fieldtype": "Check",
+      "label": "Exclude Public Files"
+    }
+  ],
+  "issingle": 1,
+  "links": [],
+  "modified": "2024-02-19 15:24:59.118157",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "S3 File Attachment",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "quick_entry": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

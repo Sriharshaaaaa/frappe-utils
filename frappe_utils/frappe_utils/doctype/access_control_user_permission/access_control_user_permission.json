@@ -1,0 +1,91 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "creation": "2024-06-03 14:35:22.609119",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "allow",
+    "for_value",
+    "column_break_je1v",
+    "is_default",
+    "advanced_control_section",
+    "apply_to_all_doctypes",
+    "applicable_for",
+    "column_break_ohui",
+    "hide_descendants"
+  ],
+  "fields": [
+    {
+      "fieldname": "allow",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Allow",
+      "options": "DocType",
+      "reqd": 1
+    },
+    {
+      "fieldname": "for_value",
+      "fieldtype": "Dynamic Link",
+      "ignore_user_permissions": 1,
+      "in_list_view": 1,
+      "label": "For Value",
+      "options": "allow",
+      "reqd": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "is_default",
+      "fieldtype": "Check",
+      "in_list_view": 1,
+      "label": "Is Default"
+    },
+    {
+      "fieldname": "applicable_for",
+      "fieldtype": "Data",
+      "label": "Applicable For",
+      "read_only": 1
+    },
+    {
+      "default": "0",
+      "description": "Hide descendant records of <b>For Value</b>.",
+      "fieldname": "hide_descendants",
+      "fieldtype": "Check",
+      "hidden": 1,
+      "label": "Hide Descendants"
+    },
+    {
+      "default": "1",
+      "fieldname": "apply_to_all_doctypes",
+      "fieldtype": "Check",
+      "in_list_view": 1,
+      "label": "Apply To All Document Types"
+    },
+    {
+      "fieldname": "column_break_je1v",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "advanced_control_section",
+      "fieldtype": "Section Break",
+      "label": "Advanced Control"
+    },
+    {
+      "fieldname": "column_break_ohui",
+      "fieldtype": "Column Break"
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "istable": 1,
+  "links": [],
+  "modified": "2024-06-04 21:00:29.499246",
+  "modified_by": "Administrator",
+  "module": "Frappe Utils",
+  "name": "Access Control User Permission",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}
